@@ -537,6 +537,7 @@
     G.newBest = !s.scores.length || G.score > s.scores[0].score;
     s.scores.push(entry); s.scores.sort((a, b) => b.score - a.score); s.scores = s.scores.slice(0, 8);
     L.save.write();
+    if (L.board) L.board.submit();   // online leaderboard: only when signed in
     G.earned = earned; G.state = 'over';
     if (L.ui) L.ui.show('over');
   };

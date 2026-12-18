@@ -3,6 +3,14 @@
 (function () {
   const L = window.L, G = L.game;
   const U = L.ui = { screen: '', idx: 0, stack: [], eclipseClicks: 0 };
+
+  // Online leaderboard (pm-cloud.js + pm-board.js, shared peppigminze account). Playing works without an account.
+  L.board = window.PMBoard ? PMBoard.create({
+    app: 'lumen', lang: 'en', title: 'Online leaderboard', color: '#ffd76a',
+    fields: [{ key: 'score', label: 'Score' }, { key: 'wave', label: 'Deepest wave' }],
+    scores: () => ({ score: (L.save.data.scores[0] || {}).score || 0, wave: L.save.data.stats.bestWave }),
+  }) : null;
+  const openBoard = () => { sfx().ok(); L.board.open(); };
   let root, toastEl, toastT = 0;
   const sfx = () => L.audio.sfx;
   const S = () => L.save.data;
@@ -74,6 +82,7 @@
       btn(m, 'FORGE <small>◆ ' + S().shards + ' shards</small>', () => { sfx().ok(); U.push('forge'); });
       btn(m, 'SETTINGS', () => { sfx().ok(); U.push('settings'); });
       btn(m, 'SCORES & HOW TO PLAY', () => { sfx().ok(); U.push('scores'); });
+      if (L.board) btn(m, 'ONLINE LEADERBOARD <small>peppigminze account</small>', openBoard);
       const best = S().scores[0];
       r.appendChild(el('div', 'foot', (best ? 'BEST ' + best.score + ' · WAVE ' + best.wave + ' &nbsp;·&nbsp; ' : '') + 'WASD + SPACE · mouse · gamepad · touch'));
     },
@@ -148,6 +157,7 @@
       const st = S().stats;
       r.appendChild(el('div', 'sub', st.runs + ' runs · ' + st.kills + ' cuts · deepest wave ' + st.bestWave));
       const m = el('div', 'menu'); r.appendChild(m);
+      if (L.board) btn(m, 'ONLINE LEADERBOARD', openBoard);
       btn(m, 'BACK', () => U.back());
     },
     pause(r) {
@@ -184,6 +194,7 @@
       const m = el('div', 'menu'); r.appendChild(m);
       btn(m, 'AGAIN', () => { sfx().ok(); U.play(G.daily); }, { cls: 'big' });
       btn(m, 'FORGE <small>◆ ' + S().shards + '</small>', () => { sfx().ok(); U.stack = ['title']; G.newRun({ attract: true }); G.state = 'menu'; U.show('forge'); });
+      if (L.board) btn(m, 'ONLINE LEADERBOARD', openBoard);
       btn(m, 'TITLE', () => { sfx().back(); U.toTitle(); });
     },
   };
