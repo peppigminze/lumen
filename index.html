@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>LUMEN</title>
+<meta name="description" content="Arena roguelite where you are the projectile: dash through enemies, chain your kills, every light casts a shadow.">
+<meta name="theme-color" content="#06050d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="peppigminze">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LUMEN">
+<meta property="og:description" content="Arena roguelite where you are the projectile: dash through enemies, chain your kills, every light casts a shadow.">
+<meta property="og:url" content="https://peppigminze.github.io/lumen/">
+<meta property="og:image" content="https://peppigminze.github.io/lumen/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LUMEN">
 <style>
   :root { --gold:#ffd76a; --cyan:#5ef2ff; --pink:#ff3d81; --violet:#a97bff; --dim:#8d88b8; --bg:#06050d;
     --font: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Segoe UI", system-ui, sans-serif; }
@@ -114,5 +129,6 @@
 <script src="js/main.js"></script>
 <script src="pm-kit.js"></script>
 <script src="pm-setup.js"></script>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });</script>
 </body>
 </html>
